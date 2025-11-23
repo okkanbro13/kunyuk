@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+</head>
+
+<body>
+  
+</body>
+
+</html><!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Selamat Ulang Tahun — Nayana</title>
+  <style>
+    /* DARK LUXURY THEME */
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&display=swap');
+    :root{
+      --bg:#0b0b0d;
+      --card:#111114;
+      --accent:#8b0000;
+      --accent-light:#c91d1d;
+      --text:#ffffff;
+      --text-soft:#d4d4d4;
+      --gold:#d4af37;
+      --glass: rgba(255,255,255,0.06);
+      --border: rgba(255,255,255,0.08);
+    }
+    *{box-sizing:border-box;}
+    body{
+      margin:0; font-family:"Cormorant Garamond", serif;
+      background:var(--bg);
+      color:var(--text);
+      display:flex; align-items:center; justify-content:center;
+      padding:30px; min-height:100vh;
+      background: radial-gradient(circle at top, #1a1a1d, #0b0b0d 70%);
+    }
+
+    .card{
+      width:900px; max-width:100%;
+      background:var(--card);
+      border-radius:26px;
+      padding:40px;
+      border:1px solid var(--border);
+      position:relative;
+      overflow:hidden;
+      box-shadow:0 0 60px rgba(255,0,0,0.18);
+    }
+
+    .gold-line{
+      width:120px; height:2px;
+      background:var(--gold);
+      margin:10px auto 20px;
+      border-radius:2px;
+    }
+
+    h1{
+      font-size:48px;
+      margin-bottom:0;
+      text-align:center;
+      letter-spacing:2px;
+      color:#fff;
+    }
+
+    .subtitle{
+      text-align:center;
+      color:var(--accent-light);
+      margin-bottom:20px;
+      font-size:20px;
+    }
+
+    .greeting-box{
+      background:var(--glass);
+      border:1px solid var(--border);
+      padding:32px;
+      border-radius:20px;
+      backdrop-filter:blur(6px);
+    }
+
+    .name{
+      text-align:center; font-size:40px; margin:0; font-weight:600;
+    }
+    .age{
+      text-align:center; margin-top:6px;
+      color:var(--accent-light); font-size:22px;
+    }
+
+    .message{
+      text-align:center;
+      max-width:700px;
+      margin:22px auto;
+      color:var(--text-soft);
+      line-height:1.5;
+      font-size:20px;
+      font-weight:300;
+    }
+
+    .actions{
+      display:flex; justify-content:center; gap:12px; margin-top:26px;
+    }
+    .btn{
+      padding:12px 28px;
+      border-radius:16px; cursor:pointer;
+      border:0; font-weight:600; letter-spacing:0.8px;
+      transition:0.25s;
+      font-family:"Cormorant Garamond", serif;
+    }
+    .btn-primary{
+      background:linear-gradient(90deg, var(--gold), #f7d878);
+      color:black;
+      box-shadow:0 0 20px rgba(212,175,55,0.45);
+    }
+    .btn-primary:hover{
+      transform:translateY(-3px);
+      box-shadow:0 0 30px rgba(212,175,55,0.7);
+    }
+
+    footer{
+      text-align:center; margin-top:20px; color:var(--text-soft); font-size:14px;
+    }
+
+    /* POPUP */
+    .overlay{
+      position:fixed; inset:0;
+      display:flex; align-items:center; justify-content:center;
+      background:rgba(0,0,0,0.7);
+      z-index:99;
+    }
+    .modal{
+      background:#161618;
+      border:1px solid var(--border);
+      color:white;
+      width:350px;
+      padding:26px;
+      text-align:center;
+      border-radius:18px;
+      box-shadow:0 0 40px rgba(212,175,55,0.25);
+      animation:fadeIn .4s ease;
+    }
+    @keyframes fadeIn{
+      from{opacity:0; transform:scale(.85);}
+      to{opacity:1; transform:scale(1);}
+    }
+    .modal h2{margin:0 0 10px; font-size:24px;}
+    .modal p{color:var(--text-soft); font-size:17px;}
+
+    /* CONFETTI */
+    #confetti{position:absolute; inset:0; pointer-events:none;}
+  </style>
+</head>
+<body>
+
+<!-- 🔊 MUSIK BACKGROUND -->
+<Audio id="bgm" loop>
+  <source src="d29325abb58d0bb90de11740e219daee.mp3" type="audio/mp3">
+</audio>
+
+<script>
+function playMusic(){
+  const audio = document.getElementById("bgm");
+  audio.volume = 0.7;
+  audio.play().catch(()=>{});
+}
+</script>
+
+<div class="card" id="card">
+
+  <h1>Selamat Ulang Tahun</h1>
+  <div class="gold-line"></div>
+  <div class="subtitle">Nayana Waha Anjani • 18th</div>
+
+  <div class="greeting-box">
+    <p class="name">Nayana Waha Anjani</p>
+    <p class="age">18 Tahun</p>
+    <p class="message">Semoga tahun baru ini membawa keanggunan, ketenangan, dan kebahagiaan yang selalu menyertaimu.</p>
+
+    <div class="actions">
+      <button class="btn btn-primary" id="giftBtn">Hadiah Kecil Dari Aku Nihhh</button>
+    </div>
+  </div>
+
+  <footer>Dibuat oleh: <strong>wibu gila</strong></footer>
+
+  <canvas id="confetti"></canvas>
+</div>
+
+<!-- POPUPS AWAL (1–6) -->
+<div class="overlay" id="modal1">
+  <div class="modal">
+    <h2>Haiii Kunyuk</h2>
+    <p>ada kejutan nihhh</p>
+    <button class="btn btn-primary" onclick="playMusic(); nextModal(1)">Lanjut</button>
+  </div>
+</div>
+
+<div class="overlay" id="modal2" style="display:none;">
+  <div class="modal">
+    <h2>Kepo ya???</h2>
+    <p>pasti pengin tau isinya kan?</p>
+    <button class="btn btn-primary" onclick="nextModal(2)">Lanjut</button>
+  </div>
+</div>
+
+<div class="overlay" id="modal3" style="display:none;">
+  <div class="modal">
+    <h2>Hehehe</h2>
+    <p>sedikit ucapan dari aku</p>
+    <button class="btn btn-primary" onclick="nextModal(3)">Lanjut</button>
+  </div>
+</div>
+
+<div class="overlay" id="modal4" style="display:none;">
+  <div class="modal">
+    <h2>Ucapan Elegan ✨</h2>
+    <p>
+      Mawar mekar di pagi hari,<br>
+      harumnya lembut menenangkan hati.<br>
+      Selamat ulang tahun wahai pujaan diri,<br>
+      semoga bahagia selalu menghampiri.
+    </p>
+    <button class="btn btn-primary" onclick="nextModal(4)">Lanjut</button>
+  </div>
+</div>
+
+<div class="overlay" id="modal5" style="display:none;">
+  <div class="modal">
+    <h2>Gak sabar nih?</h2>
+    <p>siap lihat kejutan terakhir?</p>
+    <button class="btn btn-primary" onclick="nextModal(5)">Lanjut</button>
+  </div>
+</div>
+
+<!-- POPUP 6 (BARU + FOTO) -->
+<div class="overlay" id="modal6" style="display:none;">
+  <div class="modal">
+    <img src="nayana.jpg" 
+         style="width:180px; border-radius:12px; margin-bottom:12px;">
+    <h2>ajayy seh due aib mu</h2>
+    <button class="btn btn-primary" onclick="enterGreeting()">Masuk</button>
+  </div>
+</div>
+
+<!-- POPUP HADIAH (1–3) -->
+<div class="overlay" id="gift1" style="display:none;">
+  <div class="modal">
+    <h2>Aduhh😭</h2>
+    <p>aku gae Iki 2 hari jir😭</p>
+    <button class="btn btn-primary" onclick="openGift(1)">Lanjut</button>
+  </div>
+</div>
+
+<div class="overlay" id="gift2" style="display:none;">
+  <div class="modal">
+    <h2>Hehehe</h2>
+    <p>gak seberapa tapi moga suka</p>
+    <button class="btn btn-primary" onclick="openGift(2)">Lanjut</button>
+  </div>
+</div>
+
+<div class="overlay" id="gift3" style="display:none;">
+  <div class="modal">
+    <h2>🎁 Kode Redeem</h2>
+    <p>Kode: <br><strong><span id="kodeRedeem">RBBVXZ7XJFUY2EHR</span></strong></p>
+
+    <p>
+      Cara pakai:  
+      <br><a href="https://youtube.com/shorts/mOyBVriRgAU?si=pYQpkKNVyvRN39o4" target="_blank" style="color:var(--gold);">
+        Klik Tutorial di sini
+      </a>
+    </p>
+
+    <button class="btn btn-primary" onclick="closeGift()">Tutup</button>
+  </div>
+</div>
+
+<script>
+function nextModal(n){
+  if(n===1){modal1.style.display='none'; modal2.style.display='flex';}
+  if(n===2){modal2.style.display='none'; modal3.style.display='flex';}
+  if(n===3){modal3.style.display='none'; modal4.style.display='flex';}
+  if(n===4){modal4.style.display='none'; modal5.style.display='flex';}
+  if(n===5){modal5.style.display='none'; modal6.style.display='flex';}
+}
+
+function enterGreeting(){
+  modal1.style.display='none';
+  modal2.style.display='none';
+  modal3.style.display='none';
+  modal4.style.display='none';
+  modal5.style.display='none';
+  modal6.style.display='none';
+  playIntro();
+}
+
+/* POPUP HADIAH */
+giftBtn.onclick = ()=>{ gift1.style.display='flex'; };
+
+function openGift(n){
+  if(n===1){ gift1.style.display='none'; gift2.style.display='flex'; }
+  if(n===2){ gift2.style.display='none'; gift3.style.display='flex'; }
+}
+function closeGift(){
+  gift1.style.display='none';
+  gift2.style.display='none';
+  gift3.style.display='none';
+}
+
+// CONFETTI
+const canvas=document.getElementById('confetti');
+const ctx=canvas.getContext('2d');
+let W,H,particles=[];
+function resize(){W=canvas.width=window.innerWidth; H=canvas.height=window.innerHeight;} resize();
+window.onresize=resize;
+
+function random(a,b){return Math.random()*(b-a)+a;}
+function launchConfetti(count){
+  particles=[];
+  for(let i=0;i<count;i++){
+    particles.push({
+      x:random(0,W),
+      y:random(-H,0),
+      r:random(4,10),
+      vx:random(-1.2,1.2),
+      vy:random(1,3),
+      color:['#8b0000','#bb1e1e','#ffffff','#d4af37'][Math.floor(random(0,4))]
+    });
+  }
+}
+
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  for(let p of particles){
+    ctx.beginPath();
+    ctx.fillStyle=p.color;
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fill();
+    p.x+=p.vx; p.y+=p.vy;
+    p.vy+=0.03;
+    if(p.y>H+20)p.y=random(-200,-50);
+  }
+  requestAnimationFrame(draw);
+}
+draw();
+
+function playIntro(){
+  launchConfetti(120);
+  setTimeout(()=>launchConfetti(0),5500);
+}
+</script>
+
+</body>
+</html>
